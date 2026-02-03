@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-id="th-modified">Web Page</title>
+    <style>
+        /* CSS STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #7a00ff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            transition: background 1s ease;
+            touch-action: none;
+        }
+
+        /* Party Mode Background */
+        .party-mode {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffd1ff, #a1c4fd);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Elements */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10%;
+            font-size: 24px;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card Styling */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 25px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+            border: 6px solid #ffb3d9;
+            width: 85%;
+            max-width: 350px;
+            z-index: 10;
+        }
+
+        .pookie-header {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #ff1493;
+            margin-bottom: 10px;
+        }
+
+        .intro-text {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Popping Surprise Box */
+        .pop-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 25px;
+            border: 4px dashed #ff69b4;
+        }
+
+        .pop-animation {
+            animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .emoji-shower {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* Sparkle Effect Style */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 20px;
+            animation: sparkleOut 0.8s forwards;
+            z-index: 100;
+        }
+
+        @keyframes sparkleOut {
+            0% { transform: scale(1) translateY(0); opacity: 1; }
+            100% { transform: scale(0) translateY(-30px); opacity: 0; }
+        }
+
+        /* Button */
+        .magic-btn {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 25px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 20, 147, 0.3);
+            transition: transform 0.1s;
+        }
+
+        .magic-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Shake Animation */
+        .ultra-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+<meta property="og:title" content="Web Page" data-id="th-modified" ><meta name="description" content="index" data-id="th-modified" ><meta property="og:description" content="index" data-id="th-modified" ><meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified" ><meta property="og:url" content="https://happybirthday.tiiny.site/" data-id="th-modified" ><meta property="og:type" content="website" data-id="th-modified" ><script defer data-domain="happybirthday.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script><script type="text/javascript" src="https://tiiny.host/ad-script.js"></script></head>
+<body id="body">
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div class="card" id="card">
+        <div class="pookie-header">✨ 🎀 💖 🎀 ✨</div>
+        
+        <div class="main-content">
+            <h1>Happy Birthday! ROSSY 🎂</h1>
+            <p class="intro-text">To the best girlfriend ever... !</p>
+        </div>
+
+        <div id="secretMessage" class="pop-box">
+            <div class="emoji-shower">🍭 🌸 ✨</div>
+            <h2>you are iconic.. ✨</h2>
+            <p>I hope your day is as sparkly and amazing as you are! You deserve the best birthday ever! 💖🎀🌸 I LOVE YOU SO MUCH...!! 😄</p>
+        </div>
+
+        <button class="magic-btn" onclick="megaSurprise()">Tap here! ✨</button>
+    </div>
+
+    <script>
+        // REPEATABLE SURPRISE FUNCTION
+        function megaSurprise() {
+            const secret = document.getElementById('secretMessage');
+            const card = document.getElementById('card');
+            const body = document.getElementById('body');
+
+            secret.classList.remove('pop-animation');
+            card.classList.remove('ultra-shake');
+            
+            void secret.offsetWidth; 
+            void card.offsetWidth;
+
+            secret.style.display = 'block';
+            secret.classList.add('pop-animation');
+            card.classList.add('ultra-shake');
+            body.classList.add('party-mode');
+        }
+
+        // GENERATE FLOATING SYMBOLS
+        const heartContainer = document.getElementById('heartBg');
+        const symbols = ['🌸', '✨', '🎀', '💖', '🍭'];
+        for (let i = 0; i < 25; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartContainer.appendChild(heart);
+        }
+
+        // SPARKLE TOUCH EFFECT
+        document.addEventListener('mousemove', (e) => createSparkle(e.pageX, e.pageY));
+        document.addEventListener('touchstart', (e) => {
+            createSparkle(e.touches[0].pageX, e.touches[0].pageY);
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => { sparkle.remove(); }, 800);
+        }
+    </script>
+</body>
+</html>
